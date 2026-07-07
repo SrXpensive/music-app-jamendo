@@ -24,4 +24,17 @@ export class JamendoService {
       }
     })
   }
+
+  getTracksByGenre(genre: string): Observable<any>{
+    return this.http.get(`${this.BASE_URL}/tracks`,{
+      params: {
+        client_id: this.CLIENT_ID,
+        format: 'json',
+        limit: '50',
+        tags: genre,
+        audioformat: 'mp32',
+        orderBy: 'popularity_total'
+      }
+    })
+  }
 }

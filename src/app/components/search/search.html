@@ -7,7 +7,10 @@
       (keyup.enter)="search()"
       placeholder="Busca un artista o canción..."
     />
-
+    <select [(ngModel)]="selectedGenre" (change)="loadGenre(selectedGenre)">
+      <option value="">Selecciona un género</option>
+      <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+    </select>
     <button (click)="search()">Buscar</button>
   </div>
 
@@ -35,6 +38,12 @@
       <strong>{{ currentTrack.name }}</strong>
       <span>{{ currentTrack.artist_name }}</span>
     </div>
-    <audio [src]="currentTrack.audio" controls autoplay></audio>
+    <audio
+      #audioPlayer
+      [src]="currentTrack.audio"
+      controls
+      autoplay
+      (ended)="playRandom()"
+      (canplay)="audioPlayer.play()"></audio>
   </div>
 </div>
